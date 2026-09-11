@@ -1,0 +1,3 @@
+ALTER TABLE "sessions" ADD COLUMN "startedAt" DATETIME;
+ALTER TABLE "sessions" ADD COLUMN "pausedAt" DATETIME;
+ALTER TABLE "sessions" ADD COLUMN "pausedMilliseconds" INTEGER NOT NULL DEFAULT 0;

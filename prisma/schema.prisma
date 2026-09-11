@@ -29,6 +29,9 @@ model Session {
   title       String
   duration    Int           // duração em segundos
   status      SessionStatus @default(IDLE)
+  startedAt   DateTime?
+  pausedAt    DateTime?
+  pausedMilliseconds Int    @default(0)
   completedAt DateTime?
   createdAt   DateTime      @default(now())
   updatedAt   DateTime      @updatedAt

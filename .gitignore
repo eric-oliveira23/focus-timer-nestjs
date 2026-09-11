@@ -1,6 +1,12 @@
 # compiled output
 /dist
 /node_modules
+**/dist
+**/node_modules
+*.tsbuildinfo
+.turbo
+web/vite.config.js
+web/vite.config.d.ts
 /build
 
 # Logs

@@ -1,28 +1,23 @@
 import { Injectable } from '@nestjs/common';
-import { CreateUserDto } from './dto/create-user.dto';
-import { UpdateUserDto } from './dto/update-user.dto';
+import { PrismaService } from '../database/prisma.service';
 
 @Injectable()
 export class UsersService {
-  create(_createUserDto: CreateUserDto) {
-    void _createUserDto;
-    return 'This action adds a new user';
+  constructor(private readonly prisma: PrismaService) {}
+
+  findByEmail(email: string) {
+    return this.prisma.user.findUnique({
+      where: { email: email.toLowerCase() },
+    });
   }
 
-  findAll() {
-    return `This action returns all users`;
+  findById(id: string) {
+    return this.prisma.user.findUnique({ where: { id } });
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} user`;
-  }
-
-  update(id: number, _updateUserDto: UpdateUserDto) {
-    void _updateUserDto;
-    return `This action updates a #${id} user`;
-  }
-
-  remove(id: number) {
-    return `This action removes a #${id} user`;
+  create(data: { name: string; email: string; password: string }) {
+    return this.prisma.user.create({
+      data: { ...data, email: data.email.toLowerCase() },
+    });
   }
 }

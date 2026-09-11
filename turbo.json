@@ -1,0 +1,33 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "env": ["VITE_API_URL"],
+      "outputs": ["dist/**"]
+    },
+    "lint": {},
+    "test": {
+      "dependsOn": ["build"]
+    },
+    "typecheck": {},
+    "dev": {
+      "cache": false,
+      "passThroughEnv": ["VITE_API_URL"],
+      "persistent": true
+    },
+    "//#build:api": {
+      "outputs": ["dist/**"]
+    },
+    "//#lint:api": {},
+    "//#test:api": {
+      "dependsOn": ["//#build:api"]
+    },
+    "//#typecheck:api": {},
+    "//#dev:api": {
+      "cache": false,
+      "passThroughEnv": ["JWT_SECRET", "PORT", "WEB_ORIGIN"],
+      "persistent": true
+    }
+  }
+}
